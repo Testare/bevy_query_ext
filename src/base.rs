@@ -122,6 +122,20 @@ unsafe impl<T: ModQuery> WorldQuery for ModQ<T> {
         <T::FromQuery as WorldQuery>::shrink_fetch(fetch)
     }
 
+    fn init_nested_access(
+        state: &Self::State,
+        system_name: Option<&str>,
+        component_access_set: &mut bevy::ecs::query::FilteredAccessSet,
+        world: UnsafeWorldCell,
+    )
+    {
+        <T::FromQuery as WorldQuery>::init_nested_access(state, system_name, component_access_set, world)
+    }
+
+    fn update_archetypes(state: &mut Self::State, world: UnsafeWorldCell) {
+        <T::FromQuery as WorldQuery>::update_archetypes(state, world);
+    }
+
     fn update_component_access(state: &Self::State, access: &mut FilteredAccess) {
         <T::FromQuery as WorldQuery>::update_component_access(state, access)
     }
@@ -181,6 +195,21 @@ unsafe impl<T: ModQueryMut> WorldQuery for ModQMut<T> {
 
     fn shrink_fetch<'wlong: 'wshort, 'wshort>(fetch: Self::Fetch<'wlong>) -> Self::Fetch<'wshort> {
         <T::FromQuery as WorldQuery>::shrink_fetch(fetch)
+    }
+
+    fn init_nested_access(
+        state: &Self::State,
+        system_name: Option<&str>,
+        component_access_set: &mut bevy::ecs::query::FilteredAccessSet,
+        world: UnsafeWorldCell,
+    )
+    {
+        <T::FromQuery as WorldQuery>::init_nested_access(state, system_name, component_access_set, world)
+    }
+
+
+    fn update_archetypes(state: &mut Self::State, world: UnsafeWorldCell) {
+        <T::FromQuery as WorldQuery>::update_archetypes(state, world);
     }
 
     fn update_component_access(state: &Self::State, access: &mut FilteredAccess) {
